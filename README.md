@@ -1,5 +1,7 @@
 # 🎮 Agent Navigation Guide
 
+**Author:** tokamak
+
 Welcome, AI Agent! This document is your guide to understanding and navigating this project repository. Think of it like a game tutorial - read this first before making any moves.
 
 ## 🌍 World Overview

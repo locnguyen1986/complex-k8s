@@ -16,7 +16,13 @@ spec:
                 - name: server
                   image: locnguyen1986/docker-k8s-server
                   ports:
-                    - containerPort: 5000 
+                    - containerPort: 5000
+                  livenessProbe:
+                    httpGet:
+                      path: /healthz
+                      port: 5000
+                    initialDelaySeconds: 15
+                    periodSeconds: 20
                   env:
                     - name: REDIS_HOST
                       value: redis-cluster-ip-service

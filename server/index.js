@@ -40,6 +40,10 @@ app.get('/', (req, res) => {
   res.send('Hi');
 });
 
+app.get('/healthz', (req, res) => {
+  res.status(200).json({ status: 'healthy' });
+});
+
 app.get('/values/all', async (req, res) => {
   const values = await pgClient.query('SELECT * from values');
 

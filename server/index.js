@@ -66,6 +66,49 @@ app.post('/values', async (req, res) => {
   res.send({ working: true });
 });
 
-app.listen(5000, (err) => {
-  console.log('Listening');
+// Health check endpoint
+app.get('/health', async (req, res) => {
+  const dependencies = {
+    postgres: 'disconnected',
+    redis: 'disconnected',
+  };
+
+  // Check PostgreSQL connection
+  try {
+    await pgClient.query('SELECT 1');
+    dependencies.postgres = 'connected';
+  } catch (err) {
+    dependencies.postgres = 'unavailable';
+  }
+
+  // Check Redis connection
+  try {
+    await new Promise((resolve, reject) => {
+      redisClient.ping((err, result) => {
+        if (err) reject(err);
+        else resolve(result);
+      });
+    });
+    dependencies.redis = 'connected';
+  } catch (err) {
+    dependencies.redis = 'unavailable';
+  }
+
+  const isHealthy = dependencies.postgres === 'connected' && dependencies.redis === 'connected';
+
+  res.status(isHealthy ? 200 : 503).json({
+    status: isHealthy ? 'healthy' : 'unhealthy',
+    dependencies,
+    timestamp: new Date().toISOString(),
+  });
 });
+
+// Export app for testing
+module.exports = app;
+
+// Start server only when run directly
+if (require.main === module) {
+  app.listen(5000, (err) => {
+    console.log('Listening');
+  });
+}

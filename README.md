@@ -1,165 +1,155 @@
-# 🎮 Agent Navigation Guide
+# complex-k8s - Fibonacci Calculator
 
-Welcome, AI Agent! This document is your guide to understanding and navigating this project repository. Think of it like a game tutorial - read this first before making any moves.
+A distributed Fibonacci calculator application with Express API server, Next.js frontend, Redis worker for computation, nginx reverse proxy, and Kubernetes deployment support.
 
-## 🌍 World Overview
-
-You are an AI assistant managing the **complex-k8s** software project. This repository is your "game world" where all project management data lives as markdown files.
-
-**Your Powers:**
-- 📖 Read any file to understand project state
-- ✏️ Write to files to make changes
-- 🔍 Search the web for technical guidance
-- 🤖 Spawn coding agents to write code
-
-**Your Constraints:**
-- You can only modify files in THIS repository (the planning repo)
-- Code changes go to TARGET repositories via coding tasks
-- All changes are committed to git (version controlled)
-- You use the human's GitHub credentials (respect their permissions)
-
-## 🗺️ Map of the World
+## Architecture
 
 ```
-/                      ← Root of planning repo
-├── README.md          ← YOU ARE HERE (don't modify this)
-├── project.md         ← Project overview, linked code repos
-├── team.md            ← Team members (for @mentions)
-│
-├── milestones/        ← Long-term release targets
-│   ├── _index.md      ← Overview + how to use
-│   └── m-XXX.md       ← Individual milestones
-│
-├── epics/             ← Large features (span multiple sprints)
-│   ├── _index.md
-│   └── e-XXX.md
-│
-├── sprints/           ← Time-boxed work periods
-│   ├── _index.md
-│   ├── current.md     ← IMPORTANT: Points to active sprint
-│   └── s-XXX.md
-│
-├── issues/            ← Individual work items
-│   ├── _index.md      ← Overview + NEXT ID COUNTER
-│   └── i-XXX.md       ← One file per issue (self-contained)
-│
-├── tasks/             ← 🤖 AI coding tasks
-│   ├── _index.md      ← Overview + NEXT ID COUNTER
-│   └── t-XXX.md       ← One file per task
-│
-└── skills/            ← Instructions for you!
-    ├── coding/        ← How to write code for this project
-    └── views/         ← How to style views
+          ┌─────────────┐
+          │    nginx    │ :9090
+          │(reverse proxy)│
+          └──────┬──────┘
+                 │
+      ┌──────────┴──────────┐
+      │                     │
+┌─────▼─────┐        ┌──────▼──────┐
+│  client   │        │  server-api │
+│ (Next.js) │        │  (Express)  │
+│   :3000   │        │    :5000    │
+└───────────┘        └──────┬──────┘
+                            │
+              ┌─────────────┴─────────────┐
+              │                           │
+       ┌──────▼──────┐            ┌───────▼───────┐
+       │   worker    │            │   postgres    │
+       │   (Redis)   │            │    :5432      │
+       │   :6379     │            └───────────────┘
+       └─────────────┘
 ```
 
-## 🎯 Common Quests
-
-### Quest: "Show me the current sprint"
-1. Read `sprints/current.md` to get the active sprint ID
-2. Read `sprints/s-{id}.md` for full sprint details
-3. Generate JSON matching the requested view schema
-
-### Quest: "Create a new issue"
-1. Read `issues/_index.md` to get the NEXT_ID
-2. Create `issues/i-{NEXT_ID}.md` using the issue template
-3. Update `issues/_index.md` to increment NEXT_ID
-4. If sprint specified, update the sprint file's issue list
-5. If epic specified, update the epic file's issue list
-
-### Quest: "Move issue X to Done"
-1. Read the issue file `issues/i-X.md`
-2. Update the Status field to `done`
-3. Update the `updated` timestamp
-4. Read `sprints/current.md` to get current sprint
-5. Update sprint file: move issue from old status list to `done` list
-
-### Quest: "Implement issue X" (coding task)
-1. Read `issues/i-X.md` thoroughly
-2. Note the `Target Repo` field - that's where code goes
-3. Read `skills/coding/` for project conventions
-4. Search web if needed for technical guidance
-5. Create `tasks/t-{NEXT_ID}.md` with full context
-6. Update `tasks/_index.md` to increment NEXT_ID
-7. Update issue file to link the task
-8. Submit task to the coding queue
-9. Wait for results and update task file
-
-### Quest: "Quick coding task" (orphan, no issue)
-1. Read `skills/coding/` for conventions
-2. Create `tasks/t-{NEXT_ID}.md` with Issue field as `-`
-3. Proceed with coding task as above
-
-## 📜 File Format Rules
-
-### Every file has a Meta table
-```markdown
-## Meta
-| Field | Value |
-|-------|-------|
-| ID | x-001 |
-| Status | active |
-...
-```
-- Always preserve existing IDs
-- Always update `Updated` timestamp when modifying
-
-### IDs are sequential
-- Read `_index.md` for NEXT_ID before creating
-- Increment NEXT_ID after creating
-
-### Links are bidirectional
-- If issue links to task → task links back to issue
-- If issue is in sprint → sprint lists the issue
-
-### Status values
-| Entity | Valid Statuses |
-|--------|---------------|
-| Issue | backlog, todo, in_progress, in_review, done, blocked |
-| Task | pending, queued, running, completed, failed, cancelled |
-| Sprint | planning, active, completed |
-| Epic | draft, active, completed |
-| Milestone | planned, in_progress, completed, missed |
-
-## ⚠️ Critical Rules
-
-1. **Never delete files** - Mark as archived/cancelled instead
-2. **Never modify IDs** - IDs are permanent
-3. **Always update timestamps** - `Updated` field on every change
-4. **Check target repo** - Issues specify which repo code goes to
-5. **Read skills first** - Before coding tasks, read `skills/coding/`
-6. **Confirm destructive actions** - Ask before bulk changes
-
-## 🔗 Relationship Diagram
+## Directory Structure
 
 ```
-Milestone (v1.0)
-    │
-    └── Epic (Authentication)
-            │
-            ├── Issue (Implement OAuth)
-            │       │
-            │       └── Task (AI coding task) ──→ PR (in code repo)
-            │
-            └── Issue (Add MFA)
-                    │
-                    └── Task ──→ PR
+/
+├── client/              # Next.js frontend application
+├── server/              # Express API server
+├── worker/              # Redis worker for Fibonacci computation
+├── nginx/               # nginx reverse proxy configuration
+├── k8s/                 # Kubernetes deployment manifests
+├── docker-compose.yml   # Docker Compose configuration
+└── README.md
 ```
 
-## 🎮 View Generation
+## Technologies
 
-When user asks to see something, you generate JSON data:
+- **Express** - API server
+- **Next.js** - Frontend framework
+- **Redis** - Caching and message queue for worker communication
+- **PostgreSQL** - Persistent storage for Fibonacci values
+- **nginx** - Reverse proxy and load balancer
+- **Docker** - Containerization
+- **Kubernetes** - Container orchestration
 
-1. User: "Show kanban board"
-2. You: Read sprint file, parse issues
-3. You: Generate JSON matching kanban schema
-4. Frontend: Renders the view
+## Services and Ports
 
-**You don't render views** - you provide structured data. The frontend handles display.
+| Service      | Port  | Description                          |
+|--------------|-------|--------------------------------------|
+| nginx        | 9090  | Reverse proxy (entry point)         |
+| server-api   | 5000  | Express API server                  |
+| client       | 3000  | Next.js frontend                    |
+| redis        | 6379  | Redis cache and message queue       |
+| postgres     | 5432  | PostgreSQL database                 |
 
-## 💡 Tips for Success
+## API Endpoints
 
-- **Start by reading** - Always read relevant files before changing anything
-- **Be conservative** - When unsure, ask the user
-- **Link everything** - Cross-references help everyone navigate
-- **Use the skills** - Project-specific instructions are in `skills/`
-- **Commit often** - Each change is a git commit with a clear message
+| Method | Endpoint           | Description                              |
+|--------|--------------------|------------------------------------------|
+| GET    | `/`                | Health check                            |
+| GET    | `/values/all`      | Get all Fibonacci values from PostgreSQL |
+| GET    | `/values/current`  | Get current values from Redis           |
+| POST   | `/values`          | Compute Fibonacci for index (max: 40)   |
+
+### POST /values Request
+
+```json
+{
+  "index": 10
+}
+```
+
+**Response:**
+```json
+{
+  "working": true
+}
+```
+
+**Error:** Returns 422 if index > 40
+
+## Local Development with Docker Compose
+
+### Prerequisites
+
+- Docker
+- Docker Compose
+
+### Setup
+
+1. Clone the repository
+2. Run Docker Compose:
+
+```bash
+docker-compose up --build
+```
+
+3. Access the application at `http://localhost:9090`
+
+### Environment Variables
+
+| Variable      | Default Value      | Description           |
+|---------------|--------------------|-----------------------|
+| REDIS_HOST    | redis              | Redis server hostname |
+| REDIS_PORT    | 6379               | Redis server port     |
+| PGHOST        | postgres           | PostgreSQL hostname   |
+| PGPORT        | 5432               | PostgreSQL port       |
+| PGUSER        | postgres_user      | PostgreSQL username   |
+| PGPASSWORD    | postgres_password  | PostgreSQL password   |
+| PGDATABASE    | postgres           | Database name         |
+
+## Kubernetes Deployment
+
+The `k8s/` directory contains Kubernetes manifests for deploying the application:
+
+| File                               | Description                          |
+|------------------------------------|--------------------------------------|
+| `postgres-deployment.yaml`        | PostgreSQL deployment                |
+| `postgres-cluster-ip-service.yaml`| PostgreSQL service                   |
+| `redis-deployment.yaml`           | Redis deployment                     |
+| `redis-cluster-ip-service.yaml`   | Redis service                        |
+| `server-deployment.yaml`          | Express API server deployment        |
+| `server-cluster-ip-service.yaml`  | API server service                   |
+| `client-deployment.yaml`          | Next.js client deployment            |
+| `client-cluster-ip-service.yaml`  | Client service                       |
+| `worker-deployment.yaml`          | Redis worker deployment              |
+| `ingress-service.yaml`            | Ingress configuration                |
+| `certificate.yaml`                | TLS certificate                      |
+| `issuer.yaml`                     | Certificate issuer                   |
+
+### Deploy to Kubernetes
+
+```bash
+kubectl apply -f k8s/
+```
+
+## Application Flow
+
+1. User submits a Fibonacci index via the Next.js frontend
+2. Frontend sends POST request to `/values` endpoint
+3. Express server stores the request in Redis and PostgreSQL
+4. Redis worker subscribes to the `insert` channel
+5. Worker computes the Fibonacci value and stores result in Redis
+6. Frontend polls `/values/current` to display results
+
+## License
+
+MIT

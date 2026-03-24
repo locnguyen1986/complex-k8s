@@ -22,7 +22,7 @@ You are an AI assistant managing the **complex-k8s** software project. This repo
 
 ```
 /                      ← Root of planning repo
-├── README.md          ← YOU ARE HERE (don't modify this)
+├── README.md          ← YOU ARE HERE (entry point for agents)
 ├── project.md         ← Project overview, linked code repos
 ├── team.md            ← Team members (for @mentions)
 │
@@ -47,9 +47,17 @@ You are an AI assistant managing the **complex-k8s** software project. This repo
 │   ├── _index.md      ← Overview + NEXT ID COUNTER
 │   └── t-XXX.md       ← One file per task
 │
-└── skills/            ← Instructions for you!
-    ├── coding/        ← How to write code for this project
-    └── views/         ← How to style views
+├── skills/            ← Instructions for you!
+│   └── coding/        ← How to write code for this project
+│
+│ (Application code directories — not planning files)
+├── client/            ← Frontend application (Next.js)
+├── server/            ← Backend API server
+├── worker/            ← Background worker service
+├── nginx/             ← Nginx reverse proxy config
+├── k8s/               ← Kubernetes manifests
+├── deploy.sh          ← Deployment script
+└── docker-compose.yml ← Local development compose file
 ```
 
 ## 🎯 Common Quests

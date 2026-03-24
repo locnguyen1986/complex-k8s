@@ -194,6 +194,7 @@ When user asks to see something, you generate JSON data:
 | Find active sprint | `sprints/current.md` |
 | Next issue ID | `issues/_index.md` → NEXT_ID |
 | Next task ID | `tasks/_index.md` → NEXT_ID |
+| Browse all skills | `skills/_index.md` |
 | Code conventions | `skills/coding/conventions.md` |
 | Testing guidelines | `skills/coding/testing.md` |
 | Project overview | `project.md` |

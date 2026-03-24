@@ -21,8 +21,8 @@ You are an AI assistant managing the **complex-k8s** software project. This repo
 ## 🗺️ Map of the World
 
 ```
-/                      ← Root of planning repo
-├── README.md          ← YOU ARE HERE (don't modify this)
+/                      ← Root of this repo
+├── README.md          ← YOU ARE HERE
 ├── project.md         ← Project overview, linked code repos
 ├── team.md            ← Team members (for @mentions)
 │
@@ -47,9 +47,12 @@ You are an AI assistant managing the **complex-k8s** software project. This repo
 │   ├── _index.md      ← Overview + NEXT ID COUNTER
 │   └── t-XXX.md       ← One file per task
 │
-└── skills/            ← Instructions for you!
-    ├── coding/        ← How to write code for this project
-    └── views/         ← How to style views
+├── skills/            ← Instructions for you!
+│   └── coding/        ← How to write code for this project
+│
+└── (application code) ← client/, server/, worker/, k8s/, nginx/,
+                           docker-compose.yml, deploy.sh
+                           These are the actual app source files.
 ```
 
 ## 🎯 Common Quests

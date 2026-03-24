@@ -4,7 +4,9 @@ Welcome, AI Agent! This document is your guide to understanding and navigating t
 
 ## 🌍 World Overview
 
-You are an AI assistant managing the **complex-k8s** software project. This repository is your "game world" where all project management data lives as markdown files.
+**complex-k8s** is a Kubernetes-based software project with a multi-service architecture. It includes a `client` (Next.js frontend), `server` (backend API), `worker` (background processing), `nginx` (reverse proxy), and `k8s/` Kubernetes configuration manifests. This repository serves as the **AI agent project management layer** — all planning, tracking, and task coordination happens here as structured markdown files.
+
+You are an AI assistant managing this software project. This repository is your "game world" where all project management data lives as markdown files.
 
 **Your Powers:**
 - 📖 Read any file to understand project state
@@ -21,35 +23,46 @@ You are an AI assistant managing the **complex-k8s** software project. This repo
 ## 🗺️ Map of the World
 
 ```
-/                      ← Root of planning repo
-├── README.md          ← YOU ARE HERE (don't modify this)
-├── project.md         ← Project overview, linked code repos
-├── team.md            ← Team members (for @mentions)
+/                           ← Root of planning repo
+├── README.md               ← YOU ARE HERE
+├── project.md              ← Project overview, linked code repos
+├── team.md                 ← Team members (for @mentions)
+├── docker-compose.yml      ← Local dev orchestration
+├── deploy.sh               ← Deployment script
 │
-├── milestones/        ← Long-term release targets
-│   ├── _index.md      ← Overview + how to use
-│   └── m-XXX.md       ← Individual milestones
+├── client/                 ← Next.js TypeScript frontend service
+├── server/                 ← Backend API service
+├── worker/                 ← Background worker service
+├── nginx/                  ← Nginx reverse proxy config
+├── k8s/                    ← Kubernetes manifests and configs
 │
-├── epics/             ← Large features (span multiple sprints)
+├── milestones/             ← Long-term release targets
+│   ├── _index.md           ← Overview + how to use
+│   └── m-XXX.md            ← Individual milestones
+│
+├── epics/                  ← Large features (span multiple sprints)
 │   ├── _index.md
 │   └── e-XXX.md
 │
-├── sprints/           ← Time-boxed work periods
+├── sprints/                ← Time-boxed work periods
 │   ├── _index.md
-│   ├── current.md     ← IMPORTANT: Points to active sprint
+│   ├── current.md          ← IMPORTANT: Points to active sprint
 │   └── s-XXX.md
 │
-├── issues/            ← Individual work items
-│   ├── _index.md      ← Overview + NEXT ID COUNTER
-│   └── i-XXX.md       ← One file per issue (self-contained)
+├── issues/                 ← Individual work items
+│   ├── _index.md           ← Overview + NEXT ID COUNTER
+│   └── i-XXX.md            ← One file per issue (self-contained)
 │
-├── tasks/             ← 🤖 AI coding tasks
-│   ├── _index.md      ← Overview + NEXT ID COUNTER
-│   └── t-XXX.md       ← One file per task
+├── tasks/                  ← 🤖 AI coding tasks
+│   ├── _index.md           ← Overview + NEXT ID COUNTER
+│   └── t-XXX.md            ← One file per task
 │
-└── skills/            ← Instructions for you!
-    ├── coding/        ← How to write code for this project
-    └── views/         ← How to style views
+└── skills/                 ← Instructions for you!
+    ├── _index.md           ← Skills overview
+    └── coding/             ← How to write code for this project
+        ├── _index.md
+        ├── conventions.md  ← Code style and naming conventions
+        └── testing.md      ← Testing guidelines
 ```
 
 ## 🎯 Common Quests
@@ -72,6 +85,14 @@ You are an AI assistant managing the **complex-k8s** software project. This repo
 3. Update the `updated` timestamp
 4. Read `sprints/current.md` to get current sprint
 5. Update sprint file: move issue from old status list to `done` list
+
+### Quest: "Update sprint status / Close a sprint"
+1. Read `sprints/current.md` to find the active sprint ID
+2. Read `sprints/s-{id}.md` to review all issues
+3. Ensure all in-progress issues are resolved or moved to backlog
+4. Update the sprint Status field to `completed` and set the `updated` timestamp
+5. Update `sprints/current.md` to point to the next sprint (or clear it)
+6. Optionally create the next sprint file and update `sprints/_index.md`
 
 ### Quest: "Implement issue X" (coding task)
 1. Read `issues/i-X.md` thoroughly
@@ -128,6 +149,8 @@ You are an AI assistant managing the **complex-k8s** software project. This repo
 4. **Check target repo** - Issues specify which repo code goes to
 5. **Read skills first** - Before coding tasks, read `skills/coding/`
 6. **Confirm destructive actions** - Ask before bulk changes
+7. **Keep bidirectional links** - Always update both sides of a relationship
+8. **Increment NEXT_ID** - Always update `_index.md` after creating any new entity
 
 ## 🔗 Relationship Diagram
 
@@ -163,3 +186,16 @@ When user asks to see something, you generate JSON data:
 - **Link everything** - Cross-references help everyone navigate
 - **Use the skills** - Project-specific instructions are in `skills/`
 - **Commit often** - Each change is a git commit with a clear message
+
+## ⚡ Quick Reference
+
+| Task | Key Files |
+|------|-----------|
+| Find active sprint | `sprints/current.md` |
+| Next issue ID | `issues/_index.md` → NEXT_ID |
+| Next task ID | `tasks/_index.md` → NEXT_ID |
+| Browse all skills | `skills/_index.md` |
+| Code conventions | `skills/coding/conventions.md` |
+| Testing guidelines | `skills/coding/testing.md` |
+| Project overview | `project.md` |
+| Team members | `team.md` |
